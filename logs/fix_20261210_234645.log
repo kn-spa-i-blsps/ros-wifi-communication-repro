@@ -1,0 +1,31 @@
+[23:46:45] === run: fix   (expected with Wi-Fi off: found)
+[23:46:45] env in container: ROS_DOMAIN_ID=77 ROS_LOCALHOST_ONLY=0, extra: 'export FASTRTPS_DEFAULT_PROFILES_FILE=/r/lo_only.xml &&'
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            UP             172.31.0.121/24 fe80::4488:abb0:364e:b917/64 
+virbr0           DOWN           192.168.122.1/24 
+tailscale0       UNKNOWN        fe80::e34a:2536:2586:74d5/64 
+docker0          DOWN           172.17.0.1/16 fe80::48a:22ff:fe25:cc99/64 
+[23:46:45] container wifi_repro_fix started (host network)
+    [server] [WARN] [1796942806.406323153] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [server] [WARN] [1796942806.406429958] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [server] server up
+[23:46:48] client with Wi-Fi ON (sanity check):
+    [client] [WARN] [1796942809.815693588] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [client] [WARN] [1796942809.815718749] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [client] RESULT: discovered in 0.3s, call OK
+[23:46:50] turning Wi-Fi OFF
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            DOWN           
+virbr0           DOWN           192.168.122.1/24 
+tailscale0       UNKNOWN        fe80::e34a:2536:2586:74d5/64 
+docker0          DOWN           172.17.0.1/16 fe80::48a:22ff:fe25:cc99/64 
+[23:46:52] NEW client with Wi-Fi OFF:
+    [client] [WARN] [1796942814.020268327] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [client] [WARN] [1796942814.023456769] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [client] RESULT: discovered in 2.0s, call OK
+
+[23:46:56] RESULT: service found with Wi-Fi off (expected: found)
+[23:46:56] VERDICT: as expected
+[23:46:56] --- cleanup
+[23:46:57] Wi-Fi turned back on
+[23:46:57] log saved: /home/maciekb/ros_wifi_repro/logs/fix_20261210_234645.log

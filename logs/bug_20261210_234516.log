@@ -1,0 +1,31 @@
+[23:45:16] === run: bug   (expected with Wi-Fi off: not_found)
+[23:45:16] env in container: ROS_DOMAIN_ID=77 ROS_LOCALHOST_ONLY=0, extra: 'none'
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            UP             172.31.0.121/24 fe80::4488:abb0:364e:b917/64 
+virbr0           DOWN           192.168.122.1/24 
+tailscale0       UNKNOWN        fe80::e34a:2536:2586:74d5/64 
+docker0          DOWN           172.17.0.1/16 fe80::48a:22ff:fe25:cc99/64 
+[23:45:16] container wifi_repro_bug started (host network)
+    [server] [WARN] [1796942717.316983523] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [server] [WARN] [1796942717.317196113] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [server] server up
+[23:45:19] client with Wi-Fi ON (sanity check):
+    [client] [WARN] [1796942720.072085480] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [client] [WARN] [1796942720.072106462] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [client] RESULT: discovered in 0.3s, call OK
+[23:45:20] turning Wi-Fi OFF
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+wlan0            DOWN           
+virbr0           DOWN           192.168.122.1/24 
+tailscale0       UNKNOWN        fe80::e34a:2536:2586:74d5/64 
+docker0          DOWN           172.17.0.1/16 fe80::48a:22ff:fe25:cc99/64 
+[23:45:23] NEW client with Wi-Fi OFF:
+    [client] [WARN] [1796942723.550867829] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+    [client] [WARN] [1796942723.550889720] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+    [client] RESULT: service NOT discovered after 15.0s
+
+[23:45:38] RESULT: service not_found with Wi-Fi off (expected: not_found)
+[23:45:38] VERDICT: as expected
+[23:45:38] --- cleanup
+[23:45:39] Wi-Fi turned back on
+[23:45:39] log saved: /home/maciekb/ros_wifi_repro/logs/bug_20261210_234516.log
